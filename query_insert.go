@@ -326,6 +326,9 @@ func (q *InsertQuery) appendColumnsValues(
 
 	switch model := q.tableModel.(type) {
 	case *structTableModel:
+		if model.isNil() {
+			return nil, errNilModel
+		}
 		b, err = q.appendStructValues(gen, b, fields, model.strct)
 		if err != nil {
 			return nil, err
@@ -427,6 +430,9 @@ func (q *InsertQuery) getFields() ([]*schema.Field, error) {
 
 	switch model := q.tableModel.(type) {
 	case *structTableModel:
+		if model.isNil() {
+			return nil, errNilModel
+		}
 		strct = model.strct
 	case *sliceTableModel:
 		if model.sliceLen == 0 {
